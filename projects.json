@@ -27,8 +27,7 @@
   ],
   "done": [
     "libft",
-    "ft_printf",
-    "push_swap"
+    "ft_printf"
   ],
   "current": "get_next_line",
   "labs": {
@@ -38,8 +37,7 @@
   "live": {},
   "repos": {
     "libft": "https://github.com/ael-guer/libft",
-    "ft_printf": "https://github.com/ael-guer/ft_printf",
-    "push_swap": "https://github.com/ael-guer/push_swap"
+    "ft_printf": "https://github.com/ael-guer/ft_printf"
   },
   "personal": [
     {
