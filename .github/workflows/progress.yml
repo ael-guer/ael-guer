@@ -30,12 +30,13 @@ jobs:
       - name: Redraw progress from your repos
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LABS_FOUND: ${{ toJSON(github.event.client_payload.labs) }}   # lab folders sent by the hook (empty on hourly runs)
         run: python3 scripts/gen_progress.py
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add projects.json README.md assets/forging.svg assets/progress.svg assets/project-map-v2.svg assets/power.svg
+          git add projects-config.json projects.json README.md assets/forging.svg assets/progress.svg assets/project-map-v2.svg assets/power.svg
           git diff --staged --quiet && exit 0
           git commit -m "chore: update progress"
           git pull --rebase && git push

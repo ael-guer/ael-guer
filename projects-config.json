@@ -1,5 +1,5 @@
 {
-  "_help": "Order = your common core path. A project counts as DONE when a public repo with the same name exists on github.com/ael-guer. LAB link: put the lab address in the repo's Website field (About ⚙️). Any other Website link shows as LIVE. Every other public repo appears in 'Unleashing my power', except the names in exclude.",
+  "_help": "Order = your common core path. A project counts as DONE when a public repo with the same name exists on github.com/ael-guer. LAB link: a folder with the same name in your labs repo (added by itself when you push the labs repo), or the lab address in the repo's Website field (About ⚙️). Any other Website link shows as LIVE. Every other public repo appears in 'Unleashing my power', except the names in exclude.",
   "user": "ael-guer",
   "labs_base": "https://ael-guer-labs.ael-guer.workers.dev",
   "exclude": [

@@ -1,6 +1,8 @@
 """Reads your public repos and redraws everything on the profile:
    - 1337 projects (repos named like the projects in "order"): projects.json, NOW LOADING board, progress bar, project map
    - labs: a repo whose Website field points to your labs site gets a LAB link (any other Website link = LIVE)
+   - labs pushed to your private labs repo: the hook sends the folder list (LABS_FOUND), and the "labs" map in
+     projects-config.json is kept in step with it, so a new lab folder gets its LAB link with no extra step
    - your own projects (every other public repo, minus "exclude"): assets/power.svg + the "Unleashing my power" table
    - README tables between the <!-- ...:START --> / <!-- ...:END --> markers
    Run by the progress Action. Local tests:
@@ -356,9 +358,28 @@ def ensure_sections(readme):
         readme = readme[:i] + block + readme[i:] if i != -1 else readme + "\n\n" + block
     return readme
 
+def sync_labs(by_name):
+    """LABS_FOUND = the lab folders in ael-guer-labs (sent by the hook). Keep projects-config.json "labs" in step:
+    a folder named like a 1337 project or one of your public repos gets a link; a deleted folder loses it.
+    Only names that are already public go in the (public) config, so your other labs stay unlisted."""
+    try: found = json.loads(os.environ.get("LABS_FOUND") or "null")
+    except ValueError: found = None
+    if not isinstance(found, list): return                          # no list this run (hourly run, or the hook could not read the labs)
+    public = {p.lower(): p for p in ORDER} | {n: r["name"] for n, r in by_name.items() if n not in EXCLUDE}
+    new = {k: v for k, v in LABS.items() if not v.startswith(LABS_BASE + "/")}   # keep links that point somewhere else
+    for folder in found:
+        if isinstance(folder, str) and re.fullmatch(r"[A-Za-z0-9_.-]+", folder) and folder.lower() in public:
+            new[public[folder.lower()]] = f"{LABS_BASE}/{folder}/"
+    if new != LABS:
+        LABS.clear(); LABS.update(new); CFG["labs"] = new
+        with open(os.path.join(ROOT, "projects-config.json"), "w", encoding="utf-8") as f:
+            f.write(json.dumps(CFG, indent=2, ensure_ascii=False) + "\n")
+        print("updated projects-config.json labs:", list(new))
+
 def main():
     repos = public_repos()
     by_name = {r["name"].lower(): r for r in repos}
+    sync_labs(by_name)
     order_low = {p.lower() for p in ORDER}
     done = [p for p in ORDER if p.lower() in by_name]
     current = next((p for p in ORDER if p.lower() not in by_name), None)
@@ -376,7 +397,7 @@ def main():
         kind, url = link_kind(r.get("homepage"))
         personal.append({"name": r["name"], "description": r.get("description") or "", "language": r.get("language") or "",
                          "url": r.get("html_url") or f"https://github.com/{USER}/{r['name']}", "pushed_at": r.get("pushed_at") or "",
-                         "lab": url if kind == "lab" else None, "live": url if kind == "live" else None})
+                         "lab": url if kind == "lab" else LABS.get(r["name"]), "live": url if kind == "live" else None})
     personal.sort(key=lambda p: p["pushed_at"], reverse=True)
     state = {"user": USER, "order": ORDER, "done": done, "current": current, "labs": labs, "live": live,
              "repos": repos_url, "personal": personal}
