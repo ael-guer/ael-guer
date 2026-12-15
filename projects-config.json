@@ -35,7 +35,9 @@
     "42_collaborative_resume"
   ],
   "labs": {
+    "ft_printf": "https://ael-guer-labs.ael-guer.workers.dev/ft_printf/",
+    "get_next_line": "https://ael-guer-labs.ael-guer.workers.dev/get_next_line/",
     "libft": "https://ael-guer-labs.ael-guer.workers.dev/libft/",
-    "ft_printf": "https://ael-guer-labs.ael-guer.workers.dev/ft_printf/"
+    "push_swap": "https://ael-guer-labs.ael-guer.workers.dev/push_swap/"
   }
 }

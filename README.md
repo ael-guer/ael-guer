@@ -29,7 +29,7 @@
 |:-:|---|:-:|:-:|
 | 01 | **libft** | [repo](https://github.com/ael-guer/libft) | [🔒 open the lab](https://ael-guer-labs.ael-guer.workers.dev/libft/) |
 | 02 | **ft_printf** | [repo](https://github.com/ael-guer/ft_printf) | [🔒 open the lab](https://ael-guer-labs.ael-guer.workers.dev/ft_printf/) |
-| 04 | **push_swap** | [repo](https://github.com/ael-guer/push_swap) | — |
+| 04 | **push_swap** | [repo](https://github.com/ael-guer/push_swap) | [🔒 open the lab](https://ael-guer-labs.ael-guer.workers.dev/push_swap/) |
 <!-- PATH-LINKS:END -->
 
 ## 🔥 Unleashing my power

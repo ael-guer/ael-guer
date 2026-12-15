@@ -33,7 +33,8 @@
   "current": "get_next_line",
   "labs": {
     "libft": "https://ael-guer-labs.ael-guer.workers.dev/libft/",
-    "ft_printf": "https://ael-guer-labs.ael-guer.workers.dev/ft_printf/"
+    "ft_printf": "https://ael-guer-labs.ael-guer.workers.dev/ft_printf/",
+    "push_swap": "https://ael-guer-labs.ael-guer.workers.dev/push_swap/"
   },
   "live": {},
   "repos": {
