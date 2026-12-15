@@ -29,7 +29,7 @@
 |:-:|---|:-:|:-:|
 | 01 | **libft** | [repo](https://github.com/ael-guer/libft) | [🔒 open the lab](https://ael-guer-labs.ael-guer.workers.dev/libft/) |
 | 02 | **ft_printf** | [repo](https://github.com/ael-guer/ft_printf) | [🔒 open the lab](https://ael-guer-labs.ael-guer.workers.dev/ft_printf/) |
-| 03 | **get_next_line** | in progress | [🔒 open the lab](https://ael-guer-labs.ael-guer.workers.dev/get_next_line/) |
+| 03 | **get_next_line** | [repo](https://github.com/ael-guer/get_next_line) | [🔒 open the lab](https://ael-guer-labs.ael-guer.workers.dev/get_next_line/) |
 | 04 | **push_swap** | [repo](https://github.com/ael-guer/push_swap) | [🔒 open the lab](https://ael-guer-labs.ael-guer.workers.dev/push_swap/) |
 | — | **pool_lab** | — | [🔒 open the lab](https://ael-guer-labs.ael-guer.workers.dev/pool_lab/) |
 <!-- PATH-LINKS:END -->

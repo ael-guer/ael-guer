@@ -28,18 +28,21 @@
   "done": [
     "libft",
     "ft_printf",
+    "get_next_line",
     "push_swap"
   ],
-  "current": "get_next_line",
+  "current": "born2beroot",
   "labs": {
     "libft": "https://ael-guer-labs.ael-guer.workers.dev/libft/",
     "ft_printf": "https://ael-guer-labs.ael-guer.workers.dev/ft_printf/",
+    "get_next_line": "https://ael-guer-labs.ael-guer.workers.dev/get_next_line/",
     "push_swap": "https://ael-guer-labs.ael-guer.workers.dev/push_swap/"
   },
   "live": {},
   "repos": {
     "libft": "https://github.com/ael-guer/libft",
     "ft_printf": "https://github.com/ael-guer/ft_printf",
+    "get_next_line": "https://github.com/ael-guer/get_next_line",
     "push_swap": "https://github.com/ael-guer/push_swap"
   },
   "personal": [
