@@ -321,12 +321,19 @@ def power(personal):
 def md(t):
     return (t or "").replace("|", "\\|").replace("\n", " ").strip()
 
-def path_table(done, repos_url, labs):
-    if not done: return "_No project cleared yet._"
+def path_table(done, repos_url, labs, own=()):
+    """Cleared projects + every project that already has a lab (in path order), then labs that are not a
+    1337 project or one of your own repos (like the Pool lab)."""
+    shown = [p for p in ORDER if p in done or labs.get(p)]
+    extra = [n for n in labs if n not in ORDER and n not in own]
+    if not shown and not extra: return "_No project cleared yet._"
     rows = ["| # | Project | Source | Lab |", "|:-:|---|:-:|:-:|"]
-    for p in done:
+    for p in shown:
         lab = f"[🔒 open the lab]({labs[p]})" if labs.get(p) else "—"
-        rows.append(f"| {ORDER.index(p) + 1:02d} | **{p}** | [repo]({repos_url[p]}) | {lab} |")
+        src = f"[repo]({repos_url[p]})" if p in done else "in progress"
+        rows.append(f"| {ORDER.index(p) + 1:02d} | **{p}** | {src} | {lab} |")
+    for n in extra:
+        rows.append(f"| — | **{n}** | — | [🔒 open the lab]({labs[n]}) |")
     return "\n".join(rows)
 
 def power_table(personal):
@@ -360,16 +367,17 @@ def ensure_sections(readme):
 
 def sync_labs(by_name):
     """LABS_FOUND = the lab folders in ael-guer-labs (sent by the hook). Keep projects-config.json "labs" in step:
-    a folder named like a 1337 project or one of your public repos gets a link; a deleted folder loses it.
-    Only names that are already public go in the (public) config, so your other labs stay unlisted."""
+    every lab folder gets a link (named like the 1337 project / public repo when it matches), except the folders
+    in "labs_hidden"; a deleted folder loses its link."""
     try: found = json.loads(os.environ.get("LABS_FOUND") or "null")
     except ValueError: found = None
     if not isinstance(found, list): return                          # no list this run (hourly run, or the hook could not read the labs)
     public = {p.lower(): p for p in ORDER} | {n: r["name"] for n, r in by_name.items() if n not in EXCLUDE}
+    hidden = {n.lower() for n in CFG.get("labs_hidden", [])}
     new = {k: v for k, v in LABS.items() if not v.startswith(LABS_BASE + "/")}   # keep links that point somewhere else
     for folder in found:
-        if isinstance(folder, str) and re.fullmatch(r"[A-Za-z0-9_.-]+", folder) and folder.lower() in public:
-            new[public[folder.lower()]] = f"{LABS_BASE}/{folder}/"
+        if isinstance(folder, str) and re.fullmatch(r"[A-Za-z0-9_.-]+", folder) and folder.lower() not in hidden:
+            new[public.get(folder.lower(), folder)] = f"{LABS_BASE}/{folder}/"
     if new != LABS:
         LABS.clear(); LABS.update(new); CFG["labs"] = new
         with open(os.path.join(ROOT, "projects-config.json"), "w", encoding="utf-8") as f:
@@ -410,7 +418,7 @@ def main():
     write("assets/project-map-v2.svg", project_map({ORDER.index(p) for p in done}, ORDER.index(current) if current else -1))
     write("assets/power.svg", power(personal))
     readme = ensure_sections(open(os.path.join(ROOT, "README.md"), encoding="utf-8").read())
-    readme = fill(readme, "PATH-LINKS", path_table(done, repos_url, labs))
+    readme = fill(readme, "PATH-LINKS", path_table(done, repos_url, LABS, {p["name"] for p in personal}))
     readme = fill(readme, "POWER", power_table(personal))
     write("README.md", readme)
     print(f"done: {done} | now loading: {current} | labs: {list(labs)} | own projects: {[p['name'] for p in personal]}")
