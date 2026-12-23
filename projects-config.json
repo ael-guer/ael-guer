@@ -35,11 +35,12 @@
     "42_collaborative_resume"
   ],
   "labs": {
+    "exam_rank_02": "https://ael-guer-labs.ael-guer.workers.dev/exam_rank_02/",
     "ft_printf": "https://ael-guer-labs.ael-guer.workers.dev/ft_printf/",
     "get_next_line": "https://ael-guer-labs.ael-guer.workers.dev/get_next_line/",
     "libft": "https://ael-guer-labs.ael-guer.workers.dev/libft/",
-    "push_swap": "https://ael-guer-labs.ael-guer.workers.dev/push_swap/",
-    "pool_lab": "https://ael-guer-labs.ael-guer.workers.dev/pool_lab/"
+    "pool_lab": "https://ael-guer-labs.ael-guer.workers.dev/pool_lab/",
+    "push_swap": "https://ael-guer-labs.ael-guer.workers.dev/push_swap/"
   },
   "labs_hidden": [
     "site-lab"
