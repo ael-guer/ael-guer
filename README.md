@@ -34,6 +34,7 @@
 | 05 | **born2beroot** | in progress | [🔒 open the lab](https://ael-guer-labs.ael-guer.workers.dev/born2beroot/) |
 | 11 | **exam_rank_02** | in progress | [🔒 open the lab](https://ael-guer-labs.ael-guer.workers.dev/exam_rank_02/) |
 | — | **pool_lab** | — | [🔒 open the lab](https://ael-guer-labs.ael-guer.workers.dev/pool_lab/) |
+| — | **python_modules** | — | [🔒 open the lab](https://ael-guer-labs.ael-guer.workers.dev/python_modules/) |
 <!-- PATH-LINKS:END -->
 
 ## 🔥 Unleashing my power
